@@ -59,6 +59,14 @@
     ],
     "badge": "bottom"
    }
+  ],
+  "masks": [
+   [
+    710,
+    738,
+    808,
+    820
+   ]
   ]
  },
  "ch05/01_connection-info.png": {
