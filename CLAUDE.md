@@ -1,6 +1,6 @@
 # 这个仓库的工作规则
 
-日文的 AI Vision（antgroup/ai-vision）动手教材（B5 PDF 版）。写法沿用 learn-graph。设计在 `design/`，引き継ぎ在 `HANDOFF.md`。
+日文的 AI Vision（antgroup/ai-vision）动手教材（B5 PDF 版）。写法沿用 learn-graph。设计在 `design/`。作者本机的实验环境笔记在 `.lab/NOTES.md`（Git 之外）。
 
 ## 沟通
 
