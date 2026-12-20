@@ -2,7 +2,9 @@
 
 **しおかぜ運輸の Agent の実行を、Trace・費用・診断でたどる日本語ハンズオン**
 
-全 24 章です。B5 判の PDF は [book/learn-ai-vision-ja.pdf](book/learn-ai-vision-ja.pdf) にあります。手順と結果は、2026 年 12 月に Ant AI Vision v0.7.1 の All-in-One（WSL2 の Ubuntu の Docker）で確かめたものです。画面の表示や Agent の回答は、版や時期によって変わることがあります。構成と規約は [design/](design/README.md) にあります。
+**📕 PDF をダウンロード：[learn-ai-vision-ja.pdf](https://github.com/engchina/learn-ai-vision/raw/main/book/learn-ai-vision-ja.pdf)**（B5 判・189 ページ・約 15 MB。GitHub の画面で見るときは [book/learn-ai-vision-ja.pdf](book/learn-ai-vision-ja.pdf)）
+
+全 24 章です。手順と結果は、2026 年 12 月に Ant AI Vision v0.7.1 の All-in-One（WSL2 の Ubuntu の Docker）で確かめたものです。画面の表示や Agent の回答は、版や時期によって変わることがあります。構成と規約は [design/](design/README.md) にあります。
 
 ## はじめに
 

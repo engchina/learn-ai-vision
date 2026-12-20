@@ -4,7 +4,7 @@
 
 必要なもの: Python パッケージ markdown と playwright、Chrome（BOOK_CHROMIUM で指定可）、
 Noto Sans/Serif CJK JP フォント。
-生成物: book/learn-oracle-graph-ja.pdf
+生成物: book/learn-ai-vision-ja.pdf
 組版の仕組みは learn-auto-ontology・learn-databricks の tools/publish.py と同じ。
 """
 import html
@@ -67,11 +67,11 @@ def title_of(path):
 def manuscript():
     chapters = chapter_files()
     appendices = sorted(APPENDIX.glob("*.md"))
-    sheets = ['<section class="sheet cover"><span>Oracle Graph（Autonomous AI Database）　／　日本語ハンズオン</span>'
-              '<div class="rule"></div><h1>手を動かして学ぶ<br>Oracle Graph</h1>'
-              '<p>こもれび銀行の不正送金を、SQL/PGQ・Graph Studio・RDF でたどる</p>'
-              f'<div class="imprint">no.1-production-ready-suite の Autonomous AI Database で　全 {len(chapters)} 章{'＋付録' if appendices else ''}<br>'
-              '実機の画面と SQL・コードで確かめる</div></section>']
+    sheets = ['<section class="sheet cover"><span>Ant AI Vision（All-in-One v0.7.1）　／　日本語ハンズオン</span>'
+              '<div class="rule"></div><h1>手を動かして学ぶ<br>Ant AI Vision</h1>'
+              '<p>しおかぜ運輸の Agent の実行を、Trace・費用・診断でたどる</p>'
+              f'<div class="imprint">自分のマシンの All-in-One で　全 {len(chapters)} 章{'＋付録' if appendices else ''}<br>'
+              '実機の画面と端末の出力で確かめる</div></section>']
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     for name in FRONT:
         body = readme.split(f"\n## {name}\n")[1].split("\n## ")[0]
