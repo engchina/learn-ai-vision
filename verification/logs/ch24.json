@@ -1,0 +1,44 @@
+{
+ "steps": {
+  "1": {
+   "command": ". ./counts.sh",
+   "exit": 0,
+   "at": "2026-12-20T15:06:14+09:00",
+   "pages": [
+    {
+     "text": "配送問い合わせ: traces 48 spans 180 cost USD 0.02116985\nCodex: traces 10"
+    }
+   ]
+  },
+  "2": {
+   "command": "docker stop --time 120 aiv-all-in-one && docker rm aiv-all-in-one && docker ps -a --filter name=aiv-all-in-one --format \"{{.Names}}\" | wc -l && docker volume ls --filter name=aiv-all-in-one --format \"volume: {{.Name}}\"",
+   "exit": 0,
+   "at": "2026-12-20T15:06:28+09:00",
+   "pages": [
+    {
+     "text": "Flag --time has been deprecated, use --timeout instead\naiv-all-in-one\naiv-all-in-one\n0\nvolume: aiv-all-in-one-data"
+    }
+   ]
+  },
+  "3": {
+   "command": "cd install && python3 ./install-all-in-one.py --tag v0.7.1 --name aiv-all-in-one --web-port 5174 --otlp-port 4318",
+   "exit": 0,
+   "at": "2026-12-20T15:07:21+09:00",
+   "pages": [
+    {
+     "text": "Using verified local image sha256:4229daa4f63cfd4eff387a36070024f3b85bd9339a701eaa276f018c2bbbb9b5.\nWaiting for aiv-all-in-one to become healthy...\nAI Vision is ready at http://127.0.0.1:5174. OTLP HTTP: http://127.0.0.1:4318.\nAll-in-One release: v0.7.1 (linux/amd64). Base release: v0.7.1.\nMatching Agent CLI: aiv-linux-x64.tar.gz (aiv 0.7.1) from this release.\nImage: sha256:4229daa4f63cfd4eff387a36070024f3b85bd9339a701eaa276f018c2bbbb9b5. Persistent Docker volume: aiv-all-in-one-data."
+    }
+   ]
+  },
+  "4": {
+   "command": ". ./counts.sh && aiv query trace list --agent-product Codex --since 7d --limit 50 --fields name --format json | python3 -c \"import json,sys,collections; print(\\\"Codex (all):\\\", dict(collections.Counter(r[\\\"name\\\"] for r in json.load(sys.stdin)[\\\"data\\\"])))\"",
+   "exit": 0,
+   "at": "2026-12-20T15:07:36+09:00",
+   "pages": [
+    {
+     "text": "配送問い合わせ: traces 48 spans 180 cost USD 0.02116985\nCodex: traces 10\nCodex (all): {'diagnosis_record': 6, 'task_stats': 2, 'Turn 1': 3}"
+    }
+   ]
+  }
+ }
+}

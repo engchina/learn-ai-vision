@@ -1,0 +1,54 @@
+{
+ "steps": {
+  "1": {
+   "command": "F='[{\"field\":\"name\",\"op\":\"=\",\"value\":\"配送問い合わせ\"}]'\naiv query trace list --agent-product langfuse --since 24h --limit 3 --order-by=-duration_ms --filter \"$F\" \\\n  --fields trace_id,duration_ms,span_count,status_code --format json \\\n  | python3 -c \"import json,sys; [print(r[\\\"trace_id\\\"], round(r[\\\"duration_ms\\\"]), \\\"ms\\\", r[\\\"span_count\\\"], \\\"spans  status\\\", r[\\\"status_code\\\"]) for r in json.load(sys.stdin)[\\\"data\\\"]]\"",
+   "exit": 0,
+   "at": "2026-12-20T14:21:02+09:00",
+   "pages": [
+    {
+     "text": "2364f6540bdd7a839d0e900dbbdf2ff9 3183 ms 4 spans  status 0\n0849894663e845e0e48d7e7ba902e550 1183 ms 5 spans  status 2\n85b0852e1fd0ce34ea5dd4190196e6e1 763 ms 5 spans  status 0"
+    }
+   ]
+  },
+  "2": {
+   "command": "T=0849894663e845e0e48d7e7ba902e550\naiv query trace get $T --agent-product langfuse --format json | python3 -c \"\nimport json,sys\nfor s in json.load(sys.stdin)[\\\"spans\\\"]:\n    print(s[\\\"span_id\\\"], s[\\\"name\\\"], s[\\\"status\\\"][\\\"code\\\"], round(s[\\\"duration_nano\\\"]/1e6), \\\"ms\\\")\"\naiv query span get $T ea717a2add2379fc --agent-product langfuse --format json | python3 -c \"\nimport json,sys\na = json.load(sys.stdin)[\\\"attributes\\\"]\nfor k in (\\\"gen_ai.operation.name\\\", \\\"gen_ai.tool.name\\\", \\\"gen_ai.tool.call.arguments\\\", \\\"gen_ai.tool.call.result\\\"):\n    print(k, \\\"=\\\", a.get(k))\"",
+   "exit": 0,
+   "at": "2026-12-20T14:21:12+09:00",
+   "pages": [
+    {
+     "text": "444aa5ac5f77d918 配送問い合わせ ERROR 1183 ms\n81b4ffc36d527ab1 意図の判定 UNSET 81 ms\nea717a2add2379fc lookup_shipment ERROR 501 ms\n3be0b9dad6ee085b lookup_shipment ERROR 501 ms\n75998f010d103d92 回答の作成 UNSET 101 ms\ngen_ai.operation.name = execute_tool\ngen_ai.tool.name = lookup_shipment\ngen_ai.tool.call.arguments = {\"tracking_no\": \"SK-1026\"}\ngen_ai.tool.call.result = {\"error\": \"504 Gateway Timeout\"}"
+    }
+   ]
+  },
+  "3": {
+   "command": "aiv query session list --agent-product langfuse --since 24h --limit 3 --format json | python3 -c \"\nimport json,sys\nfor s in json.load(sys.stdin)[\\\"data\\\"]:\n    print(s[\\\"session_id\\\"], s[\\\"trace_count\\\"], \\\"traces\\\", s[\\\"total_tokens\\\"], \\\"tokens\\\", s[\\\"usage\\\"][\\\"cost\\\"][\\\"total\\\"], \\\"USD\\\")\"\naiv query session usage inq-session-08 --agent-product langfuse --since 24h --format json | python3 -c \"\nimport json,sys\nu = json.load(sys.stdin)[\\\"data\\\"][0]\nprint(u[\\\"id\\\"], \\\"input\\\", u[\\\"inputTokens\\\"], \\\"output\\\", u[\\\"outputTokens\\\"], \\\"total\\\", u[\\\"totalTokens\\\"])\nprint(\\\"cost\\\", u[\\\"usage\\\"][\\\"cost\\\"][\\\"currency\\\"], u[\\\"usage\\\"][\\\"cost\\\"][\\\"total\\\"], \\\" calls\\\", u[\\\"costCoverage\\\"][\\\"knownCostCalls\\\"], \\\"/\\\", u[\\\"costCoverage\\\"][\\\"billableCalls\\\"])\"",
+   "exit": 0,
+   "at": "2026-12-20T14:21:28+09:00",
+   "pages": [
+    {
+     "text": "inq-session-12 3 traces 2691 tokens 0.0005184 USD\ninq-session-11 3 traces 2610 tokens 0.0005022 USD\ninq-session-10 4 traces 3354 tokens 0.0006444 USD\ninq-session-08 input 2124 output 216 total 2340\ncost USD 0.0004482  calls 6 / 6"
+    }
+   ]
+  },
+  "4": {
+   "command": "F='[{\"field\":\"name\",\"op\":\"=\",\"value\":\"配送問い合わせ\"}]'\naiv query trace export ~/export --agent-product langfuse --since 24h --limit 100 --filter \"$F\"\nwc -l ~/export/traces.jsonl\npython3 -c \"\nimport json,os\nrows = [json.loads(l) for l in open(os.path.expanduser(\\\"~/export/traces.jsonl\\\"))]\nprint(\\\"keys:\\\", sorted(rows[0].keys()))\nprint(\\\"traces:\\\", len(rows), \\\" spans:\\\", sum(len(r[\\\"spans\\\"]) for r in rows))\"",
+   "exit": 0,
+   "at": "2026-12-20T14:22:14+09:00",
+   "pages": [
+    {
+     "text": "exported 40 trace(s) to /home/aoi/export/traces.jsonl\n40 /home/aoi/export/traces.jsonl\nkeys: ['meta', 'semantics', 'sessionId', 'spans', 'traceId']\ntraces: 40  spans: 172"
+    }
+   ]
+  },
+  "5": {
+   "command": ". ./lf.env && aiv query trace metrics --agent-product langfuse --agent-uuid \"$LANGFUSE_PUBLIC_KEY\" --since 24h --group-by model \\\n  | python3 -c \"\nimport json,sys\nd = json.load(sys.stdin)\nfor g in d[\\\"groups\\\"]:\n    u = g[\\\"usage\\\"]\n    print(g[\\\"value\\\"], g[\\\"callCount\\\"], \\\"calls  input\\\", u[\\\"input\\\"], \\\"output\\\", u[\\\"output\\\"], \\\" USD\\\", u[\\\"cost\\\"][\\\"total\\\"])\nprint(\\\"total USD\\\", d[\\\"usage\\\"][\\\"cost\\\"][\\\"total\\\"])\"",
+   "exit": 0,
+   "at": "2026-12-20T14:22:24+09:00",
+   "pages": [
+    {
+     "text": "gpt-4.1 1 calls  input 6200 output 410  USD 0.01568\ngpt-4o-mini 79 calls  input 26163 output 2609  USD 0.00548985\ntotal USD 0.02116985"
+    }
+   ]
+  }
+ }
+}

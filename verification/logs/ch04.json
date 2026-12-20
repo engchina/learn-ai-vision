@@ -1,0 +1,54 @@
+{
+ "steps": {
+  "1": {
+   "command": "cd install && python3 ./install-all-in-one.py --tag v0.7.1 --install-cli && export PATH=\"$HOME/.local/bin:$PATH\" && aiv --version",
+   "exit": 0,
+   "at": "2026-12-20T12:34:19+09:00",
+   "pages": [
+    {
+     "text": "Installed /home/aoi/.local/bin/aiv (linux/amd64, aiv 0.7.1).\naiv 0.7.1"
+    }
+   ]
+  },
+  "2": {
+   "command": "cat ../.lab/password | aiv auth login --endpoint http://127.0.0.1:5174 --email aoi@example.com --password-stdin",
+   "exit": 0,
+   "at": "2026-12-20T12:48:18+09:00",
+   "pages": [
+    {
+     "text": "Logged in as aoi@example.com (profile default)\nCurrent space: <SPACE_ID>\nConnect an Agent: aiv connect <agent>; configure a query key: aiv key create --name cli or aiv key import --key-stdin"
+    }
+   ]
+  },
+  "3": {
+   "command": "aiv auth status; echo; aiv space list",
+   "exit": 0,
+   "at": "2026-12-20T12:48:18+09:00",
+   "pages": [
+    {
+     "text": "config:       /home/aoi/.aivision/config.json\nactive:       default\naccount:      aoi@example.com (server session valid)\nprofile:      default\nendpoint:     http://127.0.0.1:5174\nspaceId:      <SPACE_ID>\nagentProduct: -\nspaceKey:     (none)\nupdated:      2026-12-20T12:48:18+09:00\n\nCURRENT  SPACE_ID                              NAME          TYPE\n*        <SPACE_ID>  湊 あおいの個人スペース  1"
+    }
+   ]
+  },
+  "4": {
+   "command": "aiv key create --name cli; aiv key list",
+   "exit": 0,
+   "at": "2026-12-20T12:48:18+09:00",
+   "pages": [
+    {
+     "text": "Created and saved query key 1: sk-aiv-3e74… (space <SPACE_ID>)\nID  NAME  KEY           ENABLED\n1   cli   sk-aiv-3e74…  true\nThe server does not return existing key values. To query data, import an existing key or create a new one."
+    }
+   ]
+  },
+  "5": {
+   "command": "aiv query trace list --agent-product langfuse --since 24h --limit 5 --fields trace_id,name,status_code,duration_ms,span_count",
+   "exit": 0,
+   "at": "2026-12-20T12:48:20+09:00",
+   "pages": [
+    {
+     "text": "trace_id                          name                             status_code  duration_ms  span_count  ioPreview\n090a751e1801241fb8359be45079c73c  Storage capacity forecast        0            1255.866     21          {\"complete\":true,\"format\":\"message-content-v1\",…\nc9b0990244e1479305e15a063f601112  Storage capacity forecast        0            566.277      15          {\"complete\":true,\"format\":\"message-content-v1\",…\n8eef3b60411a3d3e34fd1a275a44637d  Plan Atlas weekend capacity      0            147.279      5           {\"complete\":true,\"format\":\"message-content-v1\",…\n96ef0d2800e0795f853c3614b1c02e77  Write a release review note      0            153.348      4           {\"complete\":true,\"format\":\"message-content-v1\",…\n55b180c0222de161b1bbedf80d0a5cf2  Update capacity for the rollout  0            156.273      4           {\"complete\":true,\"format\":\"message-content-v1\",…\n(5 rows)"
+    }
+   ]
+  }
+ }
+}

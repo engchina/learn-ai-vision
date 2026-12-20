@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" font-family="'Noto Sans CJK JP','Noto Sans JP','Yu Gothic',sans-serif" font-size="16" fill="#222">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+  <rect width="1200" height="430" fill="#fff"/>
+  <text x="30" y="36" font-weight="bold" font-size="18">記録が画面に届くまで（本書の環境）</text>
+  <g font-size="15">
+    <rect x="30" y="70" width="270" height="70" rx="8" fill="#eef4fb" stroke="#5b8bd6"/><text x="46" y="100" font-weight="bold">Claude Code・Codex</text><text x="46" y="124" font-size="13">CLI と VS Code の拡張（第5〜7章）</text>
+    <rect x="360" y="70" width="250" height="70" rx="8" fill="#fdeee6" stroke="#e07b39"/><text x="376" y="100" font-weight="bold">hook（収集プラグイン）</text><text x="376" y="124" font-size="13">aiv connect で入れる</text>
+    <rect x="30" y="220" width="270" height="70" rx="8" fill="#eef4fb" stroke="#5b8bd6"/><text x="46" y="250" font-weight="bold">自作の Agent</text><text x="46" y="274" font-size="13">Python ＋ Langfuse SDK（第8章）</text>
+    <rect x="680" y="60" width="490" height="290" rx="8" fill="#f6f7f9" stroke="#888"/>
+    <text x="700" y="90" font-weight="bold">AI Vision All-in-One（Docker のコンテナー 1 つ）</text>
+    <rect x="700" y="110" width="210" height="60" rx="6" fill="#fff" stroke="#888"/><text x="716" y="136">OTLP HTTP</text><text x="716" y="158" font-size="13">127.0.0.1:4318</text>
+    <rect x="700" y="210" width="210" height="60" rx="6" fill="#fff" stroke="#888"/><text x="716" y="236">Web と API</text><text x="716" y="258" font-size="13">127.0.0.1:5174</text>
+    <rect x="950" y="150" width="200" height="80" rx="6" fill="#fff" stroke="#888"/><text x="966" y="180">保存（組み込みの</text><text x="966" y="202">seekdb ほか）</text>
+    <text x="700" y="320" font-size="13" fill="#555">データはボリューム aiv-all-in-one-data に残る</text>
+    <rect x="360" y="360" width="250" height="56" rx="8" fill="#fff" stroke="#5b8bd6"/><text x="376" y="394">ブラウザー・aiv CLI</text>
+  </g>
+  <g stroke="#555" stroke-width="2" fill="none" marker-end="url(#a)">
+    <path d="M300 105 H356"/><path d="M610 105 H690 V130 H696"/>
+    <path d="M300 255 H690 V240 H696"/>
+    <path d="M910 140 H930 V180 H946"/><path d="M910 240 H930 V200 H946"/>
+    <path d="M610 388 H805 V276"/>
+  </g>
+  <g font-size="13" fill="#555"><text x="612" y="96">OTLP</text><text x="420" y="246">OTLP（/api/public/otel）</text><text x="630" y="380">見る・照会する</text></g>
+</svg>

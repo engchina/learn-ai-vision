@@ -1,0 +1,61 @@
+{
+ "inquiries": 40,
+ "sessions": 12,
+ "trace_name": "配送問い合わせ",
+ "project": "shiokaze-inquiry",
+ "tool_timeout_then_ok": [
+  7,
+  19,
+  31
+ ],
+ "tool_timeout_twice": [
+  26
+ ],
+ "failed_tool_calls": 5,
+ "error_traces": [
+  26
+ ],
+ "slowest": [
+  14
+ ],
+ "most_tokens": [
+  11
+ ],
+ "underpriced_fares": [
+  {
+   "no": 5,
+   "args": [
+    "遠距離",
+    2.5,
+    false
+   ],
+   "answered": 1500,
+   "correct": 1650
+  },
+  {
+   "no": 22,
+   "args": [
+    "中距離",
+    3.2,
+    false
+   ],
+   "answered": 1250,
+   "correct": 1400
+  },
+  {
+   "no": 35,
+   "args": [
+    "近距離",
+    4.7,
+    true
+   ],
+   "answered": 1430,
+   "correct": 1580
+  }
+ ],
+ "model_calls": 80,
+ "tool_calls": 52,
+ "spans": 172,
+ "input_tokens": 32363,
+ "output_tokens": 3019
+}

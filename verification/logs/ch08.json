@@ -1,0 +1,34 @@
+{
+ "steps": {
+  "2": {
+   "command": "cd inquiry && . .venv/bin/activate && python --version && python -c \"import importlib.metadata as m; print(\\\"langfuse\\\", m.version(\\\"langfuse\\\"))\" && . ../lf.env && python example.py",
+   "exit": 0,
+   "at": "2026-12-20T13:07:28+09:00",
+   "pages": [
+    {
+     "text": "Python 3.13.2\nlangfuse 5.3.0\nAI Vision trace_id: f2ef20916fba2442f577be2b0dbd32d0"
+    }
+   ]
+  },
+  "3": {
+   "command": "cd inquiry && . .venv/bin/activate && . ../lf.env && python ../../data/inquiry_agent.py",
+   "exit": 0,
+   "at": "2026-12-20T13:07:45+09:00",
+   "pages": [
+    {
+     "text": "#01 inq-session-01 53500931daf2c370510a87abe8669e22 SK-1001 は「配達中」です。\n#02 inq-session-01 ba59c1dd75e10bbdb284d176d9ce41a8 近距離・1.5kgの料金は 800 円 です。\n#03 inq-session-01 a4a8558453cc37d0b98dd58ebbe65968 SK-1003 の再配達を受け付けました（受付番号 RD-0003）。\n#04 inq-session-01 5a1bb433e179690b381bc5c4193841b5 SK-1004 は「配達店に到着」です。\n#05 inq-session-02 7ad78b763bab32820aa2f1bb6ed6e909 遠距離・2.5kgの料金は 1,500 円 です。\n#06 inq-session-02 29912bff37c1b586a1e16d37d8ef46d8 SK-1006 は「仕分け中」です。\n#07 inq-session-02 0567f97619f494ccb2669ce5f3929718 SK-1007 は「配達完了」です。\n#08 inq-session-03 f02c2ae503610e9218b86abe597da4b9 中距離・4.0kg・クール便の料金は 1,730 円 です。\n#09 inq-session-03 49e7e8429d71955191b2a5aa46868b63 SK-1009 の再配達を受け付けました（受付番号 RD-0009）。\n#10 inq-session-03 f2078869ccd667e002aa093220251926 SK-1010 は「仕分け中」です。\n#11 inq-session-04 98606db6b484738a68cef8eb6c58950a 近距離・2.0kgの料金は 800 円 です。\n#12 inq-session-04 d024b4bb43f7a85249cd00912ca79e9b SK-1012 は「配達店に到着」です。\n#13 inq-session-04 4eac62e67536496213a75f2265576072 SK-1013 の再配達を受け付けました（受付番号 RD-0013）。\n#14 inq-session-04 2364f6540bdd7a839d0e900dbbdf2ff9 SK-1014 は「仕分け中」です。\n#15 inq-session-05 fa1c9e7de386d3e32bc865e56715aa4d 近距離・1.0kgの料金は 800 円 です。\n#16 inq-session-05 6079a039ea9b2d5a43f7cd2fbee96faf SK-1016 は「配達店に到着」です。\n#17 inq-session-05 cb3d80e071db77405ec5b204e2e279cb SK-1017 の再配達を受け付けました（受付番号 RD-0017）。\n#18 inq-session-06 e75396462bdb425a0942cc59ec0121de 遠距離・6.0kgの料金は 2,100 円 です。\n#19 inq-session-06 4e6d88d093ba7f4d0831292218a5713b SK-1019 は「配達完了」です。\n#20 inq-session-06 22b56cc3247e591192346f4201bdb34c SK-1020 は「配達店に到着」です。\n#21 inq-session-07 29a63dec6ee665a36ee8f9acb3d1610c SK-1021 の再配達を受け付けました（受付番号 RD-0021）。\n#22 inq-session-07 6d367f2149a8a55f3a3ad4d312d390ec 中距離・3.2kgの料金は 1,250 円 です。\n#23 inq-session-07 fccb62783b4f844cbaf4039ed788acfd SK-1023 は「配達完了」です。\n#24 inq-session-07 88ed5cb44903edfaa752f0213b7a451e SK-1024 は「配達店に到着」です。\n#25 inq-session-08 46592861206b39c41a1e2f2258aeb9dd 近距離・2.0kg・クール便の料金は 1,130 円 です。\n#26 inq-session-08 0849894663e845e0e48d7e7ba902e550 申し訳ありません。SK-1026 の配送状況を照会できませんでした。時間をおいて\n#27 inq-session-08 754a10ab062bfdcbdfc24e62ebe88849 SK-1027 の再配達を受け付けました（受付番号 RD-0027）。\n#28 inq-session-09 2d61b1a863fb527f2ffcf93cfec923dd SK-1028 は「配達店に到着」です。\n#29 inq-session-09 b5d705211ff8c2e95cbcbdeb5f768a96 中距離・5.0kgの料金は 1,550 円 です。\n#30 inq-session-09 8b18d5667243d2ee2b249634343be2a8 SK-1030 は「仕分け中」です。\n#31 inq-session-10 85b0852e1fd0ce34ea5dd4190196e6e1 SK-1031 は「配達完了」です。\n#32 inq-session-10 7901cc09dd1dfb66977eb07eb1a1eb78 SK-1032 の再配達を受け付けました（受付番号 RD-0032）。\n#33 inq-session-10 84478da0f7f42b873b3c6e3532e27d10 SK-1033 は「配達中」です。\n#34 inq-session-10 2cca7ca2422c7e0dc65ce441870845d2 遠距離・1.8kgの料金は 1,500 円 です。\n#35 inq-session-11 6b01cab6d9862305cdd4da536cbd4fba 近距離・4.7kg・クール便の料金は 1,430 円 です。\n#36 inq-session-11 b2be8a3afa02b5c1f9ab8ce8b33cb738 SK-1036 は「配達店に到着」です。\n#37 inq-session-11 7ae2bdfd00b5696f321e7be60be523a1 SK-1037 の再配達を受け付けました（受付番号 RD-0037）。\n#38 inq-session-12 ef4a6976096ea04acc7a61e963d407ff SK-1038 は「仕分け中」です。\n#39 inq-session-12 0e6af58e2ca1d2f1fe3278212faaf265 中距離・2.0kgの料金は 1,100 円 です。\n#40 inq-session-12 dbb7dc0379826382119fd2c9e1f03966 SK-1040 は「配達店に到着」です。"
+    }
+   ]
+  },
+  "4": {
+   "command": ". ./lf.env && aiv query trace metrics --agent-product langfuse --agent-uuid \"$LANGFUSE_PUBLIC_KEY\" --since 1h | python3 -c \"import json,sys; d=json.load(sys.stdin); print({k: d[k] for k in (\\\"traceCount\\\",\\\"spanCount\\\",\\\"generationCount\\\",\\\"toolCount\\\",\\\"errorCount\\\")}); print(\\\"usage:\\\", {k: d[\\\"usage\\\"].get(k) for k in (\\\"input\\\",\\\"output\\\",\\\"total\\\")})\"; aiv query trace list --agent-product langfuse --since 1h --filter \"[{\\\"field\\\":\\\"status_code\\\",\\\"op\\\":\\\"=\\\",\\\"value\\\":2}]\" --fields name,status_code,span_count",
+   "exit": 0,
+   "at": "2026-12-20T13:08:35+09:00",
+   "pages": [
+    {
+     "text": "{'traceCount': 41, 'spanCount': 173, 'generationCount': 80, 'toolCount': 52, 'errorCount': 1}\nusage: {'input': 32363, 'output': 3019, 'total': 35382}\nname     status_code  span_count  ioPreview\n配送問い合わせ  2            5           {\"complete\":true,\"format\":\"message-content-v1\",…\n(1 row)"
+    }
+   ]
+  }
+ }
+}

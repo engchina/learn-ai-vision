@@ -1,0 +1,44 @@
+{
+ "steps": {
+  "1": {
+   "command": "uname -m; docker version --format \"Docker Server {{.Server.Version}}\"; python3 --version; sha256sum --version | head -1; nproc; free -h | head -2",
+   "exit": 0,
+   "at": "2026-12-20T12:28:42+09:00",
+   "pages": [
+    {
+     "text": "x86_64\nDocker Server 28.2.2\nPython 3.13.2\nsha256sum (GNU coreutils) 8.32\n20\n               total        used        free      shared  buff/cache   available\nMem:            30Gi        22Gi       856Mi       356Mi       7.4Gi       7.5Gi"
+    }
+   ]
+  },
+  "2": {
+   "command": "cd install && AIV_RELEASE_TAG=v0.7.1 && AIV_RELEASE_URL=\"https://github.com/antgroup/ai-vision/releases/download/$AIV_RELEASE_TAG\" && curl -fLsS --proto \"=https\" --proto-redir \"=https\" -o install-all-in-one.py \"$AIV_RELEASE_URL/install-all-in-one.py\" && curl -fLsS --proto \"=https\" --proto-redir \"=https\" -o SHA256SUMS \"$AIV_RELEASE_URL/SHA256SUMS\" && awk \"\\$2 == \\\"install-all-in-one.py\\\" { print; count++ } END { if (count != 1) exit 1 }\" SHA256SUMS > installer.sha256 && sha256sum --check installer.sha256",
+   "exit": 0,
+   "at": "2026-12-20T12:28:43+09:00",
+   "pages": [
+    {
+     "text": "install-all-in-one.py: OK"
+    }
+   ]
+  },
+  "3": {
+   "command": "cd install && python3 ./install-all-in-one.py --tag v0.7.1 --name aiv-all-in-one --web-port 5174 --otlp-port 4318",
+   "exit": 0,
+   "at": "2026-12-20T12:47:02+09:00",
+   "pages": [
+    {
+     "text": "Using verified local image sha256:4229daa4f63cfd4eff387a36070024f3b85bd9339a701eaa276f018c2bbbb9b5.\naiv-all-in-one-data\nWaiting for aiv-all-in-one to become healthy...\nAI Vision is ready at http://127.0.0.1:5174. OTLP HTTP: http://127.0.0.1:4318.\nAll-in-One release: v0.7.1 (linux/amd64). Base release: v0.7.1.\nMatching Agent CLI: aiv-linux-x64.tar.gz (aiv 0.7.1) from this release.\nImage: sha256:4229daa4f63cfd4eff387a36070024f3b85bd9339a701eaa276f018c2bbbb9b5. Persistent Docker volume: aiv-all-in-one-data."
+    }
+   ]
+  },
+  "4": {
+   "command": "docker ps --filter name=aiv-all-in-one --format \"{{.Names}}: {{.Status}}, {{.Ports}}\"; docker volume ls --filter name=aiv-all-in-one --format \"volume: {{.Name}}\"; curl -s -o /dev/null -w \"Web: HTTP %{http_code}\\n\" http://127.0.0.1:5174/",
+   "exit": 0,
+   "at": "2026-12-20T12:47:14+09:00",
+   "pages": [
+    {
+     "text": "aiv-all-in-one: Up About a minute (healthy), 4317/tcp, 127.0.0.1:4318->4318/tcp, 127.0.0.1:5174->5174/tcp\nvolume: aiv-all-in-one-data\nWeb: HTTP 200"
+    }
+   ]
+  }
+ }
+}

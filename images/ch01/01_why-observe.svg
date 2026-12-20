@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" font-family="'Noto Sans CJK JP','Noto Sans JP','Yu Gothic',sans-serif" font-size="16" fill="#222">
+  <rect width="1200" height="470" fill="#fff"/>
+  <text x="30" y="36" font-weight="bold" font-size="18">同じ依頼「失敗しているテストを直して」の 2 回の実行</text>
+  <g font-size="15">
+    <text x="30" y="80" font-weight="bold">実行 A（14 秒・OK）</text>
+    <rect x="30" y="94" width="140" height="34" rx="4" fill="#e8f0fb" stroke="#5b8bd6"/><text x="44" y="116">モデル 1.2 秒</text>
+    <rect x="176" y="94" width="110" height="34" rx="4" fill="#fdeee6" stroke="#e07b39"/><text x="190" y="116">Read 0.2 秒</text>
+    <rect x="292" y="94" width="140" height="34" rx="4" fill="#e8f0fb" stroke="#5b8bd6"/><text x="306" y="116">モデル 1.5 秒</text>
+    <rect x="438" y="94" width="120" height="34" rx="4" fill="#fdeee6" stroke="#e07b39"/><text x="452" y="116">Edit 0.1 秒</text>
+    <rect x="564" y="94" width="170" height="34" rx="4" fill="#fdeee6" stroke="#e07b39"/><text x="578" y="116">pytest 0.4 秒・成功</text>
+    <text x="30" y="180" font-weight="bold">実行 B（1 分 39 秒・ERROR）</text>
+    <rect x="30" y="194" width="140" height="34" rx="4" fill="#e8f0fb" stroke="#5b8bd6"/><text x="44" y="216">モデル 1.5 秒</text>
+    <rect x="176" y="194" width="440" height="34" rx="4" fill="#fdeee6" stroke="#e07b39"/><text x="190" y="216">Bash 1 分 23 秒（承認待ち）</text>
+    <rect x="622" y="194" width="200" height="34" rx="4" fill="#fbe3e3" stroke="#c0392b"/><text x="636" y="216">pytest・見つからない</text>
+    <rect x="828" y="194" width="140" height="34" rx="4" fill="#e8f0fb" stroke="#5b8bd6"/><text x="842" y="216">モデル 2.4 秒</text>
+  </g>
+  <line x1="30" y1="262" x2="1170" y2="262" stroke="#ccc"/>
+  <text x="30" y="300" font-weight="bold">最後の回答だけを見ると</text>
+  <text x="30" y="328" font-size="15">どちらも「直しました」。遅い・高い・壊れた理由は、回答の文面には残らない。</text>
+  <text x="30" y="378" font-weight="bold">実行の記録（Trace）を見ると</text>
+  <text x="30" y="406" font-size="15">どの呼び出しに時間がかかり、どれが失敗し、何トークン使ったかを、呼び出しごとに確かめられる。</text>
+  <text x="30" y="434" font-size="15">本書では、この記録を AI Vision に集め、画面と CLI で読む。</text>
+  <g font-size="13" fill="#555"><rect x="900" y="80" width="18" height="14" fill="#e8f0fb" stroke="#5b8bd6"/><text x="924" y="92">モデル呼び出し</text>
+  <rect x="900" y="104" width="18" height="14" fill="#fdeee6" stroke="#e07b39"/><text x="924" y="116">ツール呼び出し</text>
+  <rect x="900" y="128" width="18" height="14" fill="#fbe3e3" stroke="#c0392b"/><text x="924" y="140">失敗した呼び出し</text></g>
+</svg>

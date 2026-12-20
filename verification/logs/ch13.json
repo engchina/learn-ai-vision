@@ -1,0 +1,14 @@
+{
+ "steps": {
+  "4": {
+   "command": "cd ~/Downloads && python3 -c \"\nimport json\nd = json.load(open(\\\"session-inq-session-08.json\\\"))\nprint(\\\"sessionId:\\\", d[\\\"sessionId\\\"], \\\" schemaVersion:\\\", d[\\\"schemaVersion\\\"], \\\" traceCount:\\\", d[\\\"traceCount\\\"])\nfor t in d[\\\"traces\\\"]:\n    print(t[\\\"traceId\\\"][:8], len(t[\\\"spans\\\"]), \\\"spans\\\", sorted({s[\\\"name\\\"] for s in t[\\\"spans\\\"]}))\n\"",
+   "exit": 0,
+   "at": "2026-12-20T14:00:10+09:00",
+   "pages": [
+    {
+     "text": "sessionId: inq-session-08  schemaVersion: 2.0  traceCount: 3\n46592861 4 spans ['calc_fare', '回答の作成', '意図の判定', '配送問い合わせ']\n08498946 5 spans ['lookup_shipment', '回答の作成', '意図の判定', '配送問い合わせ']\n754a10ab 5 spans ['lookup_shipment', 'request_redelivery', '回答の作成', '意図の判定', '配送問い合わせ']"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "steps": {
+  "1": {
+   "command": "codex --version; aiv connect codex --dry-run",
+   "exit": 0,
+   "at": "2026-12-20T13:11:28+09:00",
+   "pages": [
+    {
+     "text": "codex-cli 0.178.0\nPreflight checks passed: codex (Codex), config directory /home/aoi/.codex; no Agent registration, installation grant, or configuration changes\nCollection mode: full (source: default)"
+    }
+   ]
+  },
+  "2": {
+   "command": "aiv connect codex; echo; cat ~/.codex/hooks.json | python3 -c \"import json,sys; d=json.load(sys.stdin); print(\\\"hooks:\\\", \\\", \\\".join(d[\\\"hooks\\\"]))\"; grep -A1 \"^\\[features\\]\" ~/.codex/config.toml",
+   "exit": 0,
+   "at": "2026-12-20T13:11:33+09:00",
+   "pages": [
+    {
+     "text": "==> connect: installing codex from http://127.0.0.1:5174\nCodex telemetry plugin installed. Config directory: /home/aoi/.codex\nSaved collection mode: full. Restart the host and start a new session to apply it; existing sessions and historical data are unchanged.\nRestart Codex and review and trust the AI Vision hooks in /hooks (CLI) or Settings > Hooks (App).\nRestart the Agent and run a real task, then use aiv agent status codex or aiv query trace list to check reported data.\nEnabling or installing the plugin does not confirm that telemetry has been received.\n ok Connected codex\n\nhooks: UserPromptSubmit, PreToolUse, PostToolUse, Stop, SessionEnd\n[features]\nhooks = true"
+    }
+   ]
+  },
+  "3": {
+   "command": "cd /home/aoi/work/shiokaze-fare && git diff; cd - >/dev/null; aiv query trace list --agent-product Codex --since 4m --limit 5 --fields trace_id,name,status_code,duration_ms,span_count; aiv agent status codex | grep -E \"^(Agent|Native|Ingest|Reported)\"",
+   "exit": 0,
+   "at": "2026-12-20T13:22:49+09:00",
+   "pages": [
+    {
+     "text": "diff --git a/shiokaze_fare/fare.py b/shiokaze_fare/fare.py\nindex 6fa3663..0d11a7f 100644\n--- a/shiokaze_fare/fare.py\n+++ b/shiokaze_fare/fare.py\n@@ -1,5 +1,7 @@\n \"\"\"配送料金の計算。料金表は README.md のとおり。\"\"\"\n \n+from math import ceil\n+\n # 地帯ごとの基本料金（円）。重さ 2kg まで\n BASE = {\"近距離\": 800, \"中距離\": 1100, \"遠距離\": 1500}\n # 2kg を超えた分の 1kg ごとの加算（円）\n@@ -13,7 +15,7 @@ def fare(zone, weight_kg, cool=False):\n         raise ValueError(f\"不明な地帯です: {zone}\")\n     if weight_kg <= 0:\n         raise ValueError(\"重さは 0 より大きくします\")\n-    extra_kg = max(0, int(weight_kg) - 2)\n+    extra_kg = max(0, ceil(weight_kg) - 2)\n     total = BASE[zone] + PER_KG * extra_kg\n     if cool:\n         total += COOL\ntrace_id                          name    status_code  duration_ms  span_count  ioPreview\n607900e4882d1d1f67a1387ce842b522  Turn 1  1            98754        16          {\"complete\":true,\"format\":\"message-content-v1\",…\n(1 row)\nAgent: codex\nNative registration: verified\nIngest credential: valid\nReported data: Traces found for this Agent in the current space in the last hour; they may come from another machine"
+    }
+   ]
+  },
+  "2a": {
+   "command": "codex（起動直後の確認）",
+   "exit": 0,
+   "pages": [
+    {
+     "text": "  Hooks need review\n  5 hooks are new or changed.\n  Hooks can run outside the sandbox after you trust them.\n› 1. Review hooks\n  2. Trust all and continue\n  3. Continue without trusting (hooks won't run)\n  enter confirm · esc skip"
+    }
+   ]
+  },
+  "2b": {
+   "command": "1. Review hooks",
+   "exit": 0,
+   "pages": [
+    {
+     "text": "  Hooks\n  Lifecycle hooks from config and enabled plugins.\n  ⚠ 5 hooks need review before they can run.\n  Event                 Installed   Active      Review      Description\n› PreToolUse            1           0           1           Before a tool executes\n  PermissionRequest     0           0           0           When permission is requested\n  PostToolUse           2           1           1           After a tool executes\n  PreCompact            0           0           0           Before context compaction\n  PostCompact           0           0           0           After context compaction\n  SessionStart          0           0           0           When a new session starts\n  SessionEnd            1           0           1           Right before a session ends\n  UserPromptSubmit      1           0           1           When the user submits a prompt\n↓\n  t trust all · enter review · esc close"
+    }
+   ]
+  },
+  "2c": {
+   "command": "PreToolUse で enter",
+   "exit": 0,
+   "pages": [
+    {
+     "text": "  PreToolUse hooks\n  1 hook needs review before it can run.\n› [!]  1  Unnamed hook · new\n  Event     PreToolUse\n  Matcher   .*\n  Source    User config - ~/.codex/hooks.json\n  Command   python3 /home/aoi/.codex/aivision/codex/hook_runtime.py --config /home/aoi/.codex/aivision/codex/ingest.json --binary …\n  Mode      Sync\n  Timeout   30s\n  Trust     New hook - review required\n  t trust · esc back"
+    }
+   ],
+   "note": "Command の行は、パスを置き換え、画面の折り返しをつないだ"
+  },
+  "2d": {
+   "command": "t（trust all）",
+   "exit": 0,
+   "pages": [
+    {
+     "text": "  Hooks\n  Lifecycle hooks from config and enabled plugins.\n  Event                 Installed   Active      Description\n› PreToolUse            1           1           Before a tool executes\n  PermissionRequest     0           0           When permission is requested\n  PostToolUse           2           2           After a tool executes\n  PreCompact            0           0           Before context compaction\n  PostCompact           0           0           After context compaction\n  SessionStart          0           0           When a new session starts\n  SessionEnd            1           1           Right before a session ends\n  UserPromptSubmit      1           1           When the user submits a prompt\n↓\n  enter details · esc close"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "steps": {
+  "1": {
+   "command": "aiv query trace list --agent-product Codex --since 20m --limit 5 --fields trace_id,name,status_code,duration_ms,span_count",
+   "exit": 0,
+   "at": "2026-12-20T16:11:11+09:00",
+   "pages": [
+    {
+     "text": "trace_id                          name    status_code  duration_ms  span_count  ioPreview\nbe0d5d5f87fc676b27c9c0d360fa6d6f  Turn 1  1            39539        10          {\"complete\":true,\"format\":\"message-content-v1\",…\n0de778d829b7503a0cca13d922c4ed86  Turn 1  1            2487         2           {\"complete\":true,\"format\":\"message-content-v1\",…\n(2 rows)"
+    }
+   ]
+  },
+  "2": {
+   "command": "aiv query trace get be0d5d5f87fc676b27c9c0d360fa6d6f --agent-product Codex --format json | python3 -c \"\nimport json,sys\nfor s in json.load(sys.stdin)[\\\"spans\\\"]:\n    print(s[\\\"name\\\"], s[\\\"status\\\"][\\\"code\\\"], round(s[\\\"duration_nano\\\"]/1e6), \\\"ms\\\")\"",
+   "exit": 0,
+   "at": "2026-12-20T16:11:34+09:00",
+   "pages": [
+    {
+     "text": "Turn 1 OK 39539 ms\nchat gpt-6.2-sol OK 1040 ms\ntool exec OK 8775 ms\nchat gpt-6.2-sol OK 2348 ms\ntool exec OK 5436 ms\nchat gpt-6.2-sol OK 2618 ms\ntool exec OK 4790 ms\nchat gpt-6.2-sol OK 2016 ms\ntool exec OK 5909 ms\nchat gpt-6.2-sol OK 2442 ms"
+    }
+   ]
+  },
+  "w2": {
+   "command": "cd /mnt/c/Users/aoi && '/mnt/d/Program Files/PowerShell/7/pwsh.exe' -NoProfile -Command '$env:Path = [Environment]::GetEnvironmentVariable(\"Path\",\"User\") + \";\" + $env:Path; aiv --version; aiv agent status codex --config-dir D:\\Users\\aoi\\.codex'",
+   "exit": 0,
+   "at": "2026-12-20T16:40:11+09:00",
+   "pages": [
+    {
+     "text": "aiv 0.7.1\nAgent: codex\nConfig directory: D:\\Users\\aoi\\.codex\nInstalled locally: true (version 0.3.18)\nNative registration: verified\nIngest credential: valid\nConfigured collection mode: full (source: managed_config)\nRuntime collection mode: unverified. After changing mode, restart the host and start a new session; inspect that session's trace to verify.\nReported data: Not verified: no query SpaceKey configured for the current space\nRestart Codex and check hook trust in /hooks (CLI) or Settings > Hooks (App)."
+    }
+   ]
+  },
+  "w1": {
+   "command": "aiv connect codex --config-dir D:\\Users\\aoi\\.codex  (Windows PowerShell, 2026-12-20 実行時の出力を .lab/win_connect.txt から)",
+   "exit": 0,
+   "at": "2026-12-20T15:30:00+09:00",
+   "pages": [
+    {
+     "text": "==> connect: installing codex from http://127.0.0.1:5174\nCodex telemetry plugin installed. Config directory: D:\\Users\\aoi\\.codex\nSaved collection mode: full. Restart the host and start a new session to apply it; existing sessions and historical data are unchanged.\nRestart Codex and review and trust the AI Vision hooks in /hooks (CLI) or Settings > Hooks (App).\nRestart the Agent and run a real task, then use aiv agent status codex or aiv query trace list to check reported data.\nEnabling or installing the plugin does not confirm that telemetry has been received.\n ok Connected codex"
+    }
+   ]
+  },
+  "w3": {
+   "command": "cd /mnt/c/Users/aoi && '/mnt/d/Program Files/PowerShell/7/pwsh.exe' -NoProfile -Command '$env:Path = [Environment]::GetEnvironmentVariable(\"Path\",\"User\") + \";\" + $env:Path; aiv connect claude-code --dry-run' 2>&1",
+   "exit": 1,
+   "at": "2026-12-20T16:40:15+09:00",
+   "pages": [
+    {
+     "text": "\naiv: connect is unavailable in the Windows remote client for claude-code; Windows x64 Agent installation supports codex and minimax-code"
+    }
+   ]
+  }
+ }
+}
